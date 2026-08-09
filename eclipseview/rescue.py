@@ -36,9 +36,15 @@ from . import gazetteer, obstacles, recommend
 # respuesta también: se gastaría una consulta para enterarse de lo que ya se sabía.
 MIN_SEP_KM = 1.5
 
-# Cuántos candidatos por celda. Con tres se cubre el caso normal sin que la tanda de
-# OSM se dispare; el coste es lineal y aquí lo que escasea son las consultas.
-MAX_CANDIDATES = 3
+# Cuántos candidatos por celda. Empezó en tres por miedo a la tanda de OSM, y ese miedo
+# estaba mal calibrado: las dos consultas que gasta un candidato van AGRUPADAS (25 por
+# consulta en árboles y edificios, 15 en vías), así que el coste real de subir el tope
+# se mide en decenas de minutos, no en noches. Con tres se rescataron 105 de 215 puntos
+# y quedaron 117 en los que las tres alternativas de su celda ya se probaron y ninguna
+# valió; subirlo a ocho es darles cinco intentos más sin relajar ni una de las
+# condiciones de `better()`, que es lo que impide que "más candidatos" signifique "peor
+# mirador".
+MAX_CANDIDATES = 8
 
 # Margen de segundos que se le permite perder a un cambio. Cero sería demasiado
 # estricto (el ruido del cálculo son décimas) y mucho más convertiría "igual de bueno"
