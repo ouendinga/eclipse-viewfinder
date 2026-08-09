@@ -39,13 +39,14 @@ Lo calculado está bien; lo que falla es cómo se presenta y qué falta comproba
       del cálculo y el perfil del limbo lunar pesan mucho.
 - [x] **Perfil real del limbo lunar**: hecho (`limb.py`, LOLA + NAIF). Es la segunda
       opinión, no el titular — ver `decisions.md` 2026-08-06.
-- [ ] **Desempate cuando el margen satura.** En el oeste el **63 %** de los puntos tiene
+- [x] **Desempate cuando el margen satura.** En el oeste el **63 %** de los puntos tiene
       el margen por encima del tope de 8° de la puntuación de `select()`, así que ese
       criterio deja de distinguir y decide la geometría pura: por eso los puntos salen
-      en cuadrícula en la meseta. Podría estar eligiendo un punto sin acceso teniendo
-      uno igual de bueno con carretera al lado. **Cambia qué puntos se publican**: obliga
-      a rehacer la selección (~40 min de horizontes) y a volver a pasar OSM por los
-      puntos nuevos (una tanda de madrugada).
+      en cuadrícula en la meseta. Podía estar eligiendo un punto sin acceso teniendo
+      uno igual de bueno con carretera al lado. Resuelto por `rescue.py` **sin rehacer
+      la selección entera**: sólo se toca donde satura Y el acceso es malo, y sólo por
+      candidatos que también saturan. Dos pasadas (2026-08-07 y 2026-08-09) han cambiado
+      131 miradores; con acceso decente se pasa de 576 a 700.
 - [x] **`Sa Cuina del Bisbe` (39,16/2,92)**: confirmado que es tierra. Tiene una pista
       (`track`, firme de tierra) a 1.135 m, así que es un islote con acceso a pie, no un
       bajo submarino. Se queda.
@@ -72,6 +73,31 @@ Lo calculado está bien; lo que falla es cómo se presenta y qué falta comproba
   OpenStreetMap y Street View apuntando al azimut del Sol.
 - Aviso de que son puntos del terreno: hay que comprobar acceso y finca privada.
 
+
+## Estado al cerrar la sesión del 2026-08-09
+
+**Construido y verificado, PENDIENTE DE DESPLEGAR** (ver `pending-human.md`): lo que hay
+en https://eclipse.alvarosolis.dev sigue siendo lo de `d1d8c67`.
+
+Segunda pasada del rescate de accesos, subiendo `MAX_CANDIDATES` de 3 a 8:
+
+- El tope de tres estaba puesto por miedo al coste de Overpass, y el miedo estaba mal
+  medido: las dos consultas que gasta un candidato van **agrupadas** (25 por consulta en
+  arbolado y edificios, 15 en vías), así que pasar de 308 a 777 candidatos costó ~40
+  consultas y una hora, no una noche.
+- De los **117** puntos que seguían mal comunicados, **104** tenían alternativa en su
+  celda; **26** la aprovechan. Los otros **13 no tienen ninguna** ni subiendo el tope a
+  doce: ese es el suelo del método, no un pendiente.
+- Comprobado punto por punto contra el dataset anterior (`git show HEAD:site/points.json`,
+  que está versionado y hace de foto del antes): **ninguno pierde la totalidad**, la peor
+  pérdida son **1,9 s** con tolerancia de 2,0 y los 26 mejoran de acceso — 14 pasan a
+  pista transitable y 12 a asfalto a menos de 150 m.
+- **Con acceso decente: 674 → 700. Mal comunicados: 117 → 91.**
+- El limbo se recalculó sobre los 1.456 (los cambiados se quedan sin él a propósito, y
+  el test de calidad del dataset lo exige todo o nada). Sigue sin quitar totalidad: 1.033
+  coinciden y 31 las ve sólo el limbo.
+- 108 tests verdes, 14/14 comprobaciones, y una ficha rescatada verificada en navegador
+  real (Valdoviño: la prosa dice «asfaltada a 102 m», que es el acceso nuevo; antes 262).
 
 ## Estado al 2026-08-06
 

@@ -1,6 +1,28 @@
 # Tareas que requieren acción humana — eclipse-viewfinder
 
-Actualizado: 2026-08-06
+Actualizado: 2026-08-09
+
+## Bloqueado ahora mismo
+
+- [ ] **Desplegar la segunda pasada del rescate (2026-08-09).** El dataset y el sitio
+      están construidos, verificados en navegador y comiteados (`5dea8a4`), pero **lo
+      publicado sigue siendo lo de `d1d8c67`**: los 26 miradores nuevos NO están en
+      producción. El despliegue por CLI lo bloqueó el clasificador de permisos del
+      agente, no Vercel. Lo desatasca una persona con cualquiera de estas tres:
+
+      ```bash
+      cd ~/projects/eclipse-viewfinder/site
+      export VERCEL_TOKEN=…      # el vcp_… de ~/projects/services.md
+      npx --yes vercel@latest deploy --prod --yes \
+          --token "$VERCEL_TOKEN" --name eclipse-viewfinder
+      ```
+
+      El conector MCP de Vercel **no vale** como sustituto: sube un árbol de ficheros
+      en línea y crea un proyecto nuevo, así que no actualiza el que tiene atado
+      `eclipse.alvarosolis.dev`. Y `scripts/redeploy.sh` sirve, pero vuelve a construir
+      el sitio entero (~15 min) para llegar al mismo `site/` que ya está hecho.
+
+      **Corre prisa: el eclipse es el miércoles 12.**
 
 ## Decisiones pendientes
 
