@@ -144,3 +144,5 @@ instrumentado, precarga de los mejores sitios, y el resto de eclipses y regiones
 
 MIT. Los datos de origen tienen sus propias licencias (OpenStreetMap ODbL, SRTM
 dominio público).
+
+Ideas del buzón de Jarvis (reels y notas de Álvaro para aplicar al implementar): [docs/ideas-del-buzon.md](docs/ideas-del-buzon.md)
