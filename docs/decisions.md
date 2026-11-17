@@ -114,3 +114,42 @@ no se va a rozar (Vercel Hobby da **50.000 eventos/mes**, verificado en su
 documentación) y sus datos de borde requieren proxy, que aquí va en gris.
 **Ninguna de las dos da «qué localidades se buscaron» gratis**: Vercel lo tiene solo en
 Pro (20 $/mes) y Cloudflare no lo tiene.
+
+## 2026-11-17 — Es una web de VENTA, no una aplicación ✅
+Al aplicar la política de publicación de la casa había que decidir el tipo, y el
+inventario de `~/projects/bin/revisar-publicacion` la tenía como `venta`. **Es
+correcto**, y esto es lo que lo decide mirando el código, no la intuición:
+
+- `site/` publica **una sola página** (`overview.render`) con contenido para leer:
+  dónde cae la franja, las zonas recomendadas, la climatología, las fuentes y el
+  aviso. Lleva tarjeta social completa (`og:image`, `og:site_name`) y el pie enlaza
+  al repo y al portafolio: está hecha para compartirse y para que la encuentren.
+- El buscador **no la convierte en aplicación**. Es un filtro en el navegador sobre
+  `points.json`, un dataset estático publicado como dato (ver la decisión del 05-08).
+  No hay cuenta, ni login, ni servidor que guarde nada, ni zona privada que esconder
+  de un índice. No hay dos superficies que separar: hay una.
+
+Así que: reparto de robots (dentro los que responden y citan con enlace, fuera los
+que solo raspan para entrenar), `llms.txt`, `sitemap.xml` y las dos páginas legales.
+**Nada de `noindex`**: un aviso legal que no se puede leer no sirve de nada.
+
+Todo eso lo genera `eclipseview/legal.py`, no está suelto en `site/`: `site.build()`
+reescribe esa carpeta entera en cada despliegue y un fichero puesto a mano ahí
+desaparece en la siguiente pasada. `tests/test_publication.py` comprueba el reparto
+(el bloque entero, no el nombre: declarar un agente sin su `Disallow:` debajo no
+bloquea nada) y que `site/` es lo que el generador produce hoy.
+
+## 2026-11-17 — Qué recoge esta web, dicho entero ✅
+El hueco «qué se recoge» de `/privacidad` se ha rellenado leyendo el código, no
+suponiendo. No hay formularios, ni alta, ni cookies propias, ni `localStorage`
+nuestro. Lo que sí sale del navegador del visitante, y por eso está nombrado con su
+política: **Nominatim** (el texto que escribes en el buscador, para geocodificarlo) y
+**Open-Meteo** (las coordenadas de los miradores, los diez días previos).
+
+**Vercel Web Analytics sigue sin banner, y la privacidad lo explica en vez de
+taparlo.** No pone cookies y no guarda la IP, así que no hay almacenamiento ni acceso
+a información del equipo terminal que active el art. 22.2 de la LSSI… con un matiz
+que conviene tener escrito: su script **lee** (nunca escribe) una clave de
+`localStorage` que solo existiría si la web llamara a `va('identify')`, cosa que no
+hace. Aquí siempre está vacía. Si algún día se añade una medición que sí identifique
+o perfile, hay que pedir permiso **antes** de cargarla.

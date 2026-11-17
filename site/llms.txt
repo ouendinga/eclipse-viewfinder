@@ -1,0 +1,42 @@
+# Eclipse Viewfinder
+
+> Desde dónde ver el eclipse total de Sol del 12 de agosto de 2026 en España
+> teniendo en cuenta el terreno real. Durante la totalidad el Sol estará entre 2,5°
+> y 10,9° sobre el horizonte, en el azimut 280°–287°: a esa altura una loma a 3 km o
+> una sierra a 80 km lo tapan, así que el sitio no lo decide el pueblo sino el
+> horizonte. Se cruza la geometría del eclipse (efemérides JPL DE421 vía Skyfield)
+> con el modelo de elevación SRTM de 1 arcosegundo (~30 m) trazando rayos sobre el
+> terreno, para 184.886 puntos de la franja de totalidad.
+
+Lo publica Álvaro Solís Pascual a título personal, sin cobros ni publicidad.
+Contacto: hola@alvarosolis.dev
+
+## Páginas
+
+- [Portada](https://eclipse.alvarosolis.dev/): los miradores calculados, el buscador por localidad y
+  radio, dónde cae la franja, las zonas recomendadas, la climatología de agosto y
+  las dos trampas que no aguantan el análisis del terreno.
+- [Aviso legal](https://eclipse.alvarosolis.dev/aviso-legal): responsable, condiciones de uso y
+  propiedad intelectual.
+- [Privacidad](https://eclipse.alvarosolis.dev/privacidad): qué se recoge (casi nada) y qué se mide.
+
+## Datos
+
+- [points.json](https://eclipse.alvarosolis.dev/points.json): los miradores ya calculados, con su margen
+  sobre el terreno, la zona apta alrededor y la altura del Sol en el máximo.
+
+## Cómo citarlo
+
+Citar con enlace a la fuente está permitido y se agradece. Reproducir el contenido
+de forma masiva o automatizada, y usarlo para entrenar sistemas de inteligencia
+artificial, no: ver [/robots.txt](https://eclipse.alvarosolis.dev/robots.txt) y el aviso legal.
+
+## Lo que esto NO es
+
+No es una garantía de que vayas a ver el eclipse. El modelo del terreno no sabe de
+árboles, naves ni postes, y la nubosidad es un pronóstico. Un punto calculado puede
+caer en finca privada o en camino cerrado: el acceso se comprueba antes de ir.
+
+## Código
+
+- [Motor y metodología](https://github.com/ouendinga/eclipse-viewfinder)

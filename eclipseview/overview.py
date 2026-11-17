@@ -467,7 +467,8 @@ def render(data, finder_html='', finder_css='', finder_js=''):
 topónimos {sources.cite('osm')} · contraste con {sources.cite('ign')} y
 {sources.cite('nasa_gsfc')}. Hora peninsular = UTC+2.
 <a href="https://github.com/ouendinga/eclipse-viewfinder">Código y metodología</a>.
-Hecho por <a href="https://alvarosolis.dev">Álvaro Solís</a>.</p></footer>
+Hecho por <a href="https://alvarosolis.dev">Álvaro Solís</a>.</p>
+<p>© 2026 Álvaro Solís Pascual · <a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a></p></footer>
 </div>
 {forecast.script(sources.EVENT['date'], hora_totalidad)}
 {finder_js}

@@ -14,7 +14,7 @@ import json
 import os
 import unicodedata
 
-from . import finder_ui, gazetteer, i18n, overview, report, verify
+from . import finder_ui, gazetteer, i18n, legal, overview, report, verify
 from .analysis import evaluate, km, search_area
 from .paths import REPORTS_DIR, ensure
 from .style import CSS
@@ -208,8 +208,10 @@ def build(out_dir=None, lang='es', preset=None, progress=None, with_overview=Tru
         raise FileNotFoundError(
             'Falta data/points.json. Genera los puntos recomendados primero:\n'
             '  python -c "from eclipseview import recommend; recommend.build()"')
-    _write(os.path.join(out_dir, 'robots.txt'),
-           'User-agent: *\nAllow: /\n')
+    # robots.txt, llms.txt, sitemap y los dos legales. El reparto de robots no es
+    # «Allow: /» a secas: entran los que responden y citan con enlace, y se quedan
+    # fuera los que solo raspan para entrenar. Ver `legal.py`.
+    legal.write(out_dir)
     return out_dir, data
 
 
