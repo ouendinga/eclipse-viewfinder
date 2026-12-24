@@ -3,6 +3,13 @@
 Lo que se ha hecho en el repo y en la web publicada, **por qué** y lo que quedó pendiente; lo más nuevo arriba. El
 *qué* exacto está en los commits.
 
+## 2026-12-24 — Publicado (autohacking, con su sí)
+
+- 6654b8e por la API de Vercel (`npx` está bloqueado por el hook de terceros; token con `secreto tomar`, borrado al
+  acabar): READY con alias eclipse.alvarosolis.dev.
+- En Chromium contra producción: solo salen open-meteo y Nominatim; un dominio cualquiera, bloqueado por la CSP.
+- ⚠️ `scripts/deploy.sh` usa `npx vercel`: hasta cambiarlo, publicar por la API (el script está en la bitácora de custos).
+
 ## 2026-12-24 · Autohacking F2: CSP y HSTS con preload
 
 - custos F2 (hallazgo 3) vio la web sin CSP y con HSTS sin `preload`. `site/vercel.json` pone ahora HSTS con
