@@ -8,7 +8,7 @@ Lo que se ha hecho en el repo y en la web publicada, **por qué** y lo que qued�
 - 6654b8e por la API de Vercel (`npx` está bloqueado por el hook de terceros; token con `secreto tomar`, borrado al
   acabar): READY con alias eclipse.alvarosolis.dev.
 - En Chromium contra producción: solo salen open-meteo y Nominatim; un dominio cualquiera, bloqueado por la CSP.
-- ⚠️ `scripts/deploy.sh` usa `npx vercel`: hasta cambiarlo, publicar por la API (el script está en la bitácora de custos).
+- ⚠️ `scripts/deploy.sh` usa `npx vercel`: hasta cambiarlo, publicar con `scripts/desplegar.py` (por la API, cómo se usa en su cabecera).
 
 ## 2026-12-24 · Autohacking F2: CSP y HSTS con preload
 
