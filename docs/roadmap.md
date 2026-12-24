@@ -13,6 +13,9 @@
 
 ## Siguiente
 
+0. **Los próximos eclipses (apuntado el 25-12-2026, sin decidir).** La web solo tiene el del 12-08-2026, que ya pasó.
+   Vienen el **total del 2-8-2027** y el **anular del 26-1-2028** (fuentes del IGN en `fuentes.md`). Si se hace, la tanda
+   de madrugada de OpenStreetMap (`scripts/night.sh`) iría en el NAS, no en el portátil.
 1. **Frontend web.** La capa de progreso ya está instrumentada (`jobs.py`,
    `--progress-json`). Falta el servidor y la interfaz.
 2. **Precarga de los mejores sitios.** Generar por adelantado los informes de las

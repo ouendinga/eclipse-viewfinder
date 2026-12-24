@@ -3,6 +3,14 @@
 Lo que se ha hecho en el repo y en la web publicada, **por qué** y lo que quedó pendiente; lo más nuevo arriba. El
 *qué* exacto está en los commits.
 
+## 2026-12-25 — Fuera del cron del portátil; el panel ya no lo anuncia como si fuera a venir
+
+- El crontab del portátil tenía `30 3 * * * cd …/eclipse-viewfinder && ./night.sh` y el script está en
+  `scripts/night.sh`: no corría desde que se movió. Era la tanda de OpenStreetMap del eclipse del 12-08-2026, que ya
+  pasó, y el portátil no lleva tareas programadas: **línea quitada** (con su sí). Si vuelve a hacer falta, en el NAS.
+- El panel describía la web como «desde dónde ver el eclipse del 12 de agosto de 2026»: ahora dice que ese ya pasó y que
+  los de 2027 y 2028 están por calcular. Apuntado en `roadmap.md` («Siguiente», punto 0), sin decidir.
+
 ## 2026-12-24 — Publicado (autohacking, con su sí)
 
 - 6654b8e por la API de Vercel (`npx` está bloqueado por el hook de terceros; token con `secreto tomar`, borrado al
