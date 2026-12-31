@@ -17,3 +17,11 @@ con la tarea. Al aplicarlo, cambia el estado a `aplicado (fecha, commit)` o
 - **Cómo aplicarlo:** Usarlo como lista de referencia de categorías de evento a soportar en events.py: oposiciones/conjunciones planetarias, lluvias de meteoros, ventanas de cielo oscuro, elongaciones de Mercurio/Venus, superlunas con nombre, ocultaciones. Cada categoría necesita su propia pregunta al motor (contaminación lumínica para meteoros, azimut/altura para conjunciones), tal como ya anticipa el roadmap.
 - **Fiabilidad:** 🔶
 - **Fuente:** <https://www.instagram.com/reel/Dd9ZxXBjKvF/> · análisis de Specula: `~/projects/specula/outputs/2026-10-07/instagram_Dd9ZxXBjKvF`
+
+## 2026-12-31 · App tipo PeakFinder gratis y offline, con todo lo de las demás
+
+- **Estado:** pendiente
+- **Qué:** Identificador de cumbres por cámara y panorama 360°, gratis, con mapas y nombres descargables para usar sin cobertura, y máxima precisión. Reúne las funciones de todas las apps del género.
+- **Por qué nos sirve:** No hay nada así en la cartera. eclipse-viewfinder ya tiene cálculo de horizonte con MDT y ajuste a la cima real, que es la base. El offline y la precisión se consiguen con datos descargados por zonas y calibrando bien la brújula.
+- **Cómo aplicarlo:** Primero un estudio de las apps del género (PeakFinder, PeakVisor, PeakLens y otras) con tabla de funciones y licencias de datos (OSM, MDT del ICGC/IGN). Luego decidir si cuelga de eclipse-viewfinder o es proyecto nuevo, con app móvil y paquetes de zona offline. Precisión: calibración de sensores y corrección por curvatura y refracción. Habría que comprobar las condiciones de cada fuente de datos.
+- **Fiabilidad:** 🔶
