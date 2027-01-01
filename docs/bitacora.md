@@ -3,6 +3,10 @@
 Lo que se ha hecho en el repo y en la web publicada, **por qué** y lo que quedó pendiente; lo más nuevo arriba. El
 *qué* exacto está en los commits.
 
+## 2027-01-01 — Nada se despliega sin la CI en verde
+
+- Álvaro, 01-01-2027: «que el CI también pase testing, QA y lo que haga falta para asegurar la calidad», y subir cuando queramos. `scripts/desplegar.py` exige la CI de GitHub en verde (`~/projects/bin/ci-verde`) antes de subir a Vercel.
+
 ## 2026-12-25 — Fuera del cron del portátil; el panel ya no lo anuncia como si fuera a venir
 
 - El crontab del portátil tenía `30 3 * * * cd …/eclipse-viewfinder && ./night.sh` y el script está en

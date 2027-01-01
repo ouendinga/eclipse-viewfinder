@@ -3,6 +3,11 @@
 #   umask 077; ~/projects/bin/secreto tomar vercel 5 /ruta/tok && python3 -I scripts/desplegar.py /ruta/tok site; shred -u /ruta/tok
 # Sube cada fichero por su SHA1, crea el despliegue de producción y espera a READY (alias eclipse.alvarosolis.dev).
 import hashlib, json, os, sys, time, urllib.request
+import subprocess
+# 🔴 CI de GitHub en verde para lo que se sube, o no se sube (sistemas/ci-verde; Álvaro, 01-01-2027).
+_ci = subprocess.run([os.path.expanduser("~/projects/bin/ci-verde"), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))])
+if _ci.returncode != 0:
+    sys.exit(_ci.returncode)
 tok = open(sys.argv[1]).read().strip(); site = sys.argv[2]
 TEAM = "team_NbyJiXBqSgK33eYwKUtcwN63"; PRJ = "prj_slV3glh2FdOfLpqGUQlWm7TJQiE8"
 def api(m, p, body=None, headers=None, raw=None):
